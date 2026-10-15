@@ -14,7 +14,7 @@
 include(FetchContent)
 FetchContent_Declare(coretrace-logger
   GIT_REPOSITORY https://github.com/CoreTrace/coretrace-log.git
-  GIT_TAG        v1.1.0
+  GIT_TAG        v1.1.1
 )
 set(CORETRACE_LOGGER_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(coretrace-logger)

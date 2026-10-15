@@ -8,7 +8,7 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-On Linux and macOS, CTest runs 25 tests. The pseudo-terminal color tests and the `scripts/build.sh` tests are POSIX only.
+On Linux and macOS, CTest runs 28 tests. The pseudo-terminal color tests, the fork tests and the `scripts/build.sh` tests are POSIX only.
 
 ## Layout
 
@@ -23,7 +23,8 @@ Every test is a small program, so each one runs in a fresh process.
 | `test_sink_reentrancy`, `test_sink_switch`, `test_sink_swap_waits` | A sink that logs, a sink that switches sinks, `set_sink()` waiting for a line in flight |
 | `test_format_error_serialized`, `test_concurrent_lines`, `test_concurrency_smoke` | Serialized fallback line; exactly N×M well-formed lines from several threads; concurrent configuration changes, most useful under ThreadSanitizer |
 | `test_stderr_sink` | Default stderr output and `set_sink(nullptr)`, checked with CTest `PASS_REGULAR_EXPRESSION` and `FAIL_REGULAR_EXPRESSION` |
-| `test_colors_tty`, `test_colors_tty.no_color` | ANSI sequences with a pseudo-terminal on stderr, and `NO_COLOR` (POSIX) |
+| `test_colors_tty`, `test_colors_tty.no_color`, `test_colors_tty.empty_no_color` | ANSI sequences with a pseudo-terminal on stderr, `NO_COLOR=1`, and an empty `NO_COLOR` that keeps the colors (POSIX) |
+| `test_fork`, `test_fork_color` | A child of `fork()` can log while threads of the parent initialize the logger, write a line or decide the colors; from a sink, from other fork handlers, and while the program exits; with its own PID. `test_fork_color` redefines `isatty()` to hold the color decision during the fork (POSIX) |
 | `example` | Runs `example/main.cpp`; fails if a `should NOT appear` line is printed |
 | `readme_snippets.cpp` | Compile-only copy of the README examples; the build fails if one stops compiling |
 | `test_build_clean_guard`, `test_build_without_llvm` | `scripts/build.sh` (POSIX) |

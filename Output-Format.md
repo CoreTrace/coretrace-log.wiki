@@ -7,7 +7,7 @@
 | Field | Present | Example |
 |---|---|---|
 | timestamp | with `set_timestamps(true)`: UTC, millisecond precision | `[2026-09-30T08:15:02.417]` |
-| PID | always, cached at first use | `\|4242\|` |
+| PID | always; a child of `fork()` shows its own | `\|4242\|` |
 | prefix | always, set with `set_prefix()` (default `==ct==`, up to 63 characters) | `==ct==` |
 | LEVEL | always | `[DEBUG]`, `[INFO]`, `[WARN]`, `[ERROR]` |
 | file:line | with `set_source_location(true)`, base name of the file | `main.cpp:42` |

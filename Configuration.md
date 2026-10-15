@@ -34,7 +34,7 @@ Names are case-sensitive. The filter holds up to **32 names of at most 31 charac
 
 `CT_DEBUG=alloc,trace` enables modules at startup. Spaces around names are ignored (`CT_DEBUG="alloc, trace"` works). Empty items are skipped, and so are names that do not fit the limits.
 
-`CT_LOG_LEVEL` and `CT_DEBUG` are read **once**, at the first logger call that needs them: `log()`, a getter such as `min_level()`, or a filter setter. A module function called before that point makes the library ignore `CT_DEBUG`. Called afterwards, it changes the set loaded from `CT_DEBUG`.
+`CT_LOG_LEVEL` and `CT_DEBUG` are read **once**, at the first logger call that needs them (`log()`, a getter such as `min_level()`, or a filter setter) or, on POSIX, at the first `fork()`, whichever comes first. A module function called before that point makes the library ignore `CT_DEBUG`. Called afterwards, it changes the set loaded from `CT_DEBUG`.
 
 ## Prefix
 
@@ -50,7 +50,7 @@ Names are case-sensitive. The filter holds up to **32 names of at most 31 charac
 
 ## Colors
 
-The library colors its output when stderr is a terminal: `isatty()` on POSIX, or a console that accepts virtual terminal sequences on Windows. It decides **once per process**, on first use. Setting `NO_COLOR` to any value disables colors.
+The library colors its output when stderr is a terminal: `isatty()` on POSIX, or a console that accepts virtual terminal sequences on Windows. It decides **once per process**, on first use. A child of `fork()` keeps the decision the parent had already made. Setting `NO_COLOR` to any non-empty value disables colors. An empty `NO_COLOR` keeps them, as [no-color.org](https://no-color.org) specifies.
 
 | Level | Color |
 |---|---|
@@ -59,7 +59,7 @@ The library colors its output when stderr is a terminal: `isatty()` on POSIX, or
 | `WARN` | yellow |
 | `ERROR` | red |
 
-`color(Color::Bold)` returns an escape sequence you can put in your own messages, or an empty string when colors are off. The decision is based on stderr even when a custom sink is installed. Set `NO_COLOR` if a sink must not receive escape sequences.
+`color(Color::Bold)` returns an escape sequence you can put in your own messages, or an empty string when colors are off. The decision is based on stderr even when a custom sink is installed. Set `NO_COLOR=1` if a sink must not receive escape sequences.
 
 ## Environment variables
 
@@ -67,4 +67,4 @@ The library colors its output when stderr is a terminal: `isatty()` on POSIX, or
 |---|---|
 | `CT_LOG_LEVEL` | Startup minimum level: `debug`, `info`, `warn`, `error` (case-insensitive) |
 | `CT_DEBUG` | Startup list of enabled modules, comma-separated |
-| `NO_COLOR` | Disables colors when set to any value |
+| `NO_COLOR` | Disables colors when set to a non-empty value |

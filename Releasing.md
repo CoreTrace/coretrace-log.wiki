@@ -15,6 +15,7 @@ It reads the commits since the last tag: `feat` means minor, `fix` means patch, 
 1. On a `chore/release-X.Y.Z` branch:
    - bump `project(coretrace-logger VERSION X.Y.Z)` in `CMakeLists.txt`;
    - set `GIT_TAG vX.Y.Z` in the README's FetchContent example;
+   - in `CHANGELOG.md`, rename `## Unreleased` to `## vX.Y.Z` and end the section with `[Full vX.Y.Z notes](https://github.com/CoreTrace/coretrace-log/releases/tag/vX.Y.Z).`;
    - update the README and this wiki for the behavior that changed.
 2. Open a pull request `chore(release): prepare vX.Y.Z` that contains the draft release notes. Merge it once CI is green.
 3. Tag the merge commit and publish the release:
@@ -22,6 +23,8 @@ It reads the commits since the last tag: `feat` means minor, `fix` means patch, 
    ```bash
    gh release create vX.Y.Z --target <merge-commit> --title vX.Y.Z --notes-file notes.md
    ```
+
+   `--target` takes the full SHA of the merge commit (`git rev-parse HEAD` on an up-to-date `main`) or a branch name. GitHub rejects a short SHA with `HTTP 422: target_commitish is invalid`.
 
 4. Check that `find_package(coretrace-logger X.Y)` finds the installed package.
 

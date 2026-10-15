@@ -64,7 +64,7 @@ These functions write to the current sink **without** serialization, even in thr
 
 | Function | Description |
 |---|---|
-| `int pid()` | Process ID, cached |
+| `int pid()` | Process ID, asked of the system on each call: a child of `fork()` gets its own |
 | `unsigned long long thread_id()` | OS thread ID: `gettid` on Linux, `pthread_threadid_np` on macOS, `GetCurrentThreadId` on Windows |
 
 ## Internal
